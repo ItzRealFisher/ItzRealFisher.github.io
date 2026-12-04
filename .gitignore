@@ -1,8 +1,21 @@
+# Dependencies and generated builds
 node_modules/
 dist/
+coverage/
 *.tsbuildinfo
+
+# Local test output
 test-results/
 playwright-report/
-*.local
+blob-report/
+
+# Local configuration and diagnostics
 .env*
 !.env.example
+*.local
+npm-debug.log*
+audit-*.json
+
+# Operating system files
+.DS_Store
+Thumbs.db

@@ -1,50 +1,13 @@
-import { MotionConfig } from "motion/react";
-import { Navigation } from "./components/layout/Navigation";
-import { Hero } from "./components/sections/Hero";
-import { About } from "./components/sections/About";
-import { Projects } from "./components/sections/Projects";
-import { Skills } from "./components/sections/Skills";
-import { Gaming } from "./components/sections/Gaming";
-import { Setup } from "./components/sections/Setup";
-import { Socials } from "./components/sections/Socials";
-import { GitHubShowcase } from "./components/sections/GitHubShowcase";
-import { Contact } from "./components/sections/Contact";
-import { profile } from "./data/profile";
-export default function App() {
-  return (
-    <MotionConfig reducedMotion="user">
-      <a className="skip-link" href="#main">
-        Skip to content
-      </a>
-      <Navigation />
-      <main id="main">
-        <Hero />
-        <About />
-        <Projects />
-        {profile.githubShowcase && <GitHubShowcase />}
-        <Skills />
-        <Gaming />
-        <Setup />
-        <Socials />
-        <Contact />
-      </main>
-      <footer className="footer container">
-        <a className="brand" href="#home">
-          <span className="brand-mark">
-            f<span>.</span>
-          </span>
-          <span>
-            ItzRealFisher<span className="brand-dot">.</span>
-          </span>
-        </a>
-        <span>Made with curiosity in North Queensland.</span>
-        <span>
-          © {new Date().getFullYear()} Luke Fisher{" "}
-          <a href="#home" aria-label="Back to top">
-            ↑
-          </a>
-        </span>
-      </footer>
-    </MotionConfig>
-  );
-}
+import { useEffect } from "react";
+import { projects } from "./data/projects";
+
+const githubUrl = "https://github.com/ItzRealFisher";
+function ExternalIcon() { return <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M6 3h7v7M13 3 6.5 9.5M13 9.5V13H3V3h3.5" /></svg>; }
+function Meta({ title, description }: { title: string; description: string }) { useEffect(() => { document.title = title; document.querySelector('meta[name="description"]')?.setAttribute("content", description); }, [title, description]); return null; }
+function Header() { return <header className="site-header"><a className="brand" href="/" aria-label="Fisher home">𝑭</a><nav aria-label="Primary navigation"><a href="/">Home</a><a href="/network">Network</a></nav></header>; }
+function Footer() { return <footer>© {new Date().getFullYear()} Fisher</footer>; }
+function Layout({ children }: { children: React.ReactNode }) { return <div className="shell"><a className="skip-link" href="#main">Skip to content</a><Header /><main id="main">{children}</main><Footer /></div>; }
+function Home() { return <Layout><Meta title="Fisher" description="Just a guy online." /><section className="landing" aria-labelledby="intro-title"><h1 id="intro-title">𝑭𝒊𝒔𝒉𝒆𝒓</h1><p>Just a guy online.</p><div className="landing-links"><a href={githubUrl} target="_blank" rel="noreferrer">GitHub <ExternalIcon /></a><a href="/network">Network <span aria-hidden="true">→</span></a></div></section></Layout>; }
+function Projects() { return <Layout><Meta title="The Weed Network — Fisher" description="Stream freely. Browse privately." /><section className="projects" aria-labelledby="projects-title"><h1 id="projects-title">The Weed Network</h1><p className="intro-copy">Stream freely. Browse privately.</p><ul className="project-list">{projects.map((project) => <li key={project.slug}><article><div><h2>{project.name}</h2><p>{project.description}</p></div><div className="project-links">{project.links.map((link) => <a key={link.href} href={link.href} target="_blank" rel="noreferrer">{link.label} <ExternalIcon /></a>)}</div></article></li>)}</ul></section></Layout>; }
+function NotFound() { return <Layout><Meta title="Not found — Fisher" description="This page does not exist." /><section className="not-found"><p className="eyebrow">404</p><h1>Not found.</h1><a href="/">Return home <span aria-hidden="true">→</span></a></section></Layout>; }
+export default function App() { const pathname = window.location.pathname.replace(/\/$/, "") || "/"; if (pathname === "/") return <Home />; if (pathname === "/network" || pathname === "/projects") return <Projects />; return <NotFound />; }
