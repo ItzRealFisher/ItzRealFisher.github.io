@@ -32,6 +32,9 @@ jobs:
         run: |
           printf '%s\n' 'www.itzfisher.org' > dist/CNAME
           cp dist/index.html dist/404.html
+          mkdir -p dist/network dist/projects
+          cp dist/index.html dist/network/index.html
+          cp dist/index.html dist/projects/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
